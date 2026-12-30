@@ -602,39 +602,7 @@
     // =========================================================================
     // 1. PRODUCT DATA & INLINE SVG GENERATOR (MODRIVE SPORT SHORTS)
     // =========================================================================
-    const PRODUCTS = [
-      {
-        id: 'maroon',
-        name: 'BLACK MAROON SERIES',
-        shortName: 'Black Maroon',
-        accentHex: '#7A1626',
-        accentLabel: 'Maroon',
-        price: 45000,
-        badge: 'Terlaris #1',
-        description: 'Kombinasi hitam elegan dengan panel atas putih bersih dan panel bawah maroon sporty.'
-      },
-      {
-        id: 'benhur',
-        name: 'BLACK BENHUR SERIES',
-        shortName: 'Black Benhur',
-        accentHex: '#0F359E',
-        accentLabel: 'Royal Blue',
-        price: 45000,
-        badge: 'Favorit Anak',
-        description: 'Tampilan atletis dengan aksen biru benhur cerah dan piping presisi di sisi celana.'
-      },
-      {
-        id: 'orange',
-        name: 'BLACK ORANGE SERIES',
-        shortName: 'Black Orange',
-        accentHex: '#FF5A00',
-        accentLabel: 'Vibrant Orange',
-        price: 45000,
-        badge: 'Energetic Look',
-        description: 'Kontras hitam dan oranye menyala yang tampil mencolok dan penuh energi di lapangan.'
-      }
-    ];
-
+    
     // Generates crisp, accurate flatlay SVG matching the supplied MODRIVE shorts design
     function createShortsSVG(accentColor) {
       return `
@@ -686,7 +654,15 @@
       benhur: 'L',
       orange: 'L'
     };
+const SIZE_PRICING = {
+      S: { normal: 30000, discountRate: 0.1, final: 27000 },
+      M: { normal: 35000, discountRate: 0.1, final: 31500 },
+      L: { normal: 40000, discountRate: 0.1, final: 36000 },
+    };
 
+    function getSizePricing(size) {
+      return SIZE_PRICING[size] || SIZE_PRICING.S;
+    }
     let cart = [];
 
     function formatRupiah(num) {
@@ -997,7 +973,7 @@
 
     function sendToWhatsApp() {
       // Replace 6281200000000 with your actual MODRIVE WhatsApp business number
-      const adminPhone = '6281200000000';
+      const adminPhone = '6281563968410';
       const encodedText = encodeURIComponent(generateWhatsAppText());
       window.open(`https://wa.me/${adminPhone}?text=${encodedText}`, '_blank');
     }
